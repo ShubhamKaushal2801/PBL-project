@@ -1,0 +1,12 @@
+{
+  "DiabetesRiskRequest": {
+    "age": { "type": "number", "minimum": 1, "maximum": 120 },
+    "bmi": { "type": "number", "minimum": 10, "maximum": 80 },
+    "hba1c": { "type": "number", "minimum": 3, "maximum": 20 },
+    "clinical_notes": { "type": "string", "maxLength": 8000 }
+  },
+  "DiabetesRiskResponse": {
+    "risk_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "personalized_explanation": { "type": "string" }
+  }
+}

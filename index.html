@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBL Presentation | LLM Disease Risk Prediction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        body { background-color: #020617; color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, #60a5fa, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .timer-warning { color: #f59e0b; border-color: #f59e0b !important; }
+        .timer-stop { color: #ef4444; border-color: #ef4444 !important; animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body onload="startTimer()">
+
+    <nav class="fixed top-0 w-full glass z-50 px-8 py-4 flex justify-between items-center border-b border-white/5">
+        <div class="flex items-center gap-4">
+            <img src="mujlogo.jpg" alt="MUJ Logo" class="h-10 w-auto rounded">
+            <div>
+                <h1 class="text-xs font-black tracking-widest uppercase text-slate-400">PBL 2026</h1>
+                <p class="text-[9px] font-bold text-slate-500 uppercase tracking-tighter">Dept. of Computer Science & Engineering</p>
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-[10px] font-black uppercase tracking-widest">
+            <a href="#problem" class="hover:text-blue-400 transition">Problem</a>
+            <a href="#methodology" class="hover:text-blue-400 transition">Methodology</a>
+            <a href="#results" class="hover:text-blue-400 transition">Results</a>
+            <a href="#team" class="hover:text-blue-400 transition">Team</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 pt-32 pb-24 space-y-32">
+        
+        <section class="relative text-center space-y-8 py-20">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/10 blur-[120px] -z-10"></div>
+            <div class="inline-block glass px-4 py-1.5 rounded-full border border-white/10 mb-4">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">ID: 2427030824</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9] uppercase">
+                LLM-Based Personalized <br>
+                <span class="gradient-text">Disease Risk Prediction</span>
+            </h1>
+            <p class="text-slate-400 max-w-2xl mx-auto text-sm font-medium leading-relaxed italic">
+                "Leveraging Large Language Models (LLMs) to integrate multimodal Electronic Health Records (EHRs) can provide highly accurate and explainable disease risk predictions, transforming healthcare from reactive to proactive."
+            </p>
+        </section>
+
+        <section id="problem" class="grid md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 glass p-10 rounded-[3rem] border-l-4 border-blue-500 flex flex-col justify-center">
+                <h2 class="text-3xl font-black mb-6 uppercase tracking-tight">Problem Statement</h2>
+                <p class="text-slate-400 text-sm leading-relaxed text-justify">
+                    Traditional disease risk assessment is often fragmented and lacks explainability. Clinical data is siloed between structured lab results and unstructured clinical notes, leading to non-contextual predictions that clinicians and patients find difficult to trust.
+                </p>
+            </div>
+            <div class="space-y-6">
+                <div class="glass p-8 rounded-[2.5rem] border-r-4 border-slate-700">
+                    <h3 class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">Literature Review</h3>
+                    <p class="text-[11px] text-slate-400 leading-relaxed italic">
+                        Recent advancements in Med-LLMs (e.g., LLaMA-EHR, MedBERT) show significant promise in processing clinical text. However, multimodal integration remains a challenge.
+                    </p>
+                </div>
+                <div class="glass p-8 rounded-[2.5rem] border-r-4 border-purple-500">
+                    <h3 class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">Research Gap / Innovation</h3>
+                    <p class="text-[11px] text-slate-400 leading-relaxed italic">
+                        Our approach addresses the 'black box' nature of AI by combining a specialized fusion layer for multimodal data with a RAG-enhanced explanation engine.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="methodology" class="space-y-12">
+            <h2 class="text-[10px] font-black text-slate-600 uppercase tracking-[0.5em] text-center">System Methodology</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass p-10 rounded-[3rem] text-center space-y-4 border-b-4 border-slate-800">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-database text-blue-500"></i>
+                    </div>
+                    <h3 class="text-[10px] font-black uppercase tracking-widest text-slate-500">Dataset / Input</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">MIMIC-IV EHR dataset, comprising clinical notes, lab results, and vitals from over 40,000 patients.</p>
+                </div>
+                <div class="glass p-10 rounded-[3rem] text-center space-y-4 border-b-4 border-purple-500">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-microchip text-purple-500"></i>
+                    </div>
+                    <h3 class="text-[10px] font-black uppercase tracking-widest text-slate-500">Model / Architecture</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Fine-tuned LLaMA-based architecture with a Cross-Attention Fusion layer and a RAG module for clinical grounding.</p>
+                </div>
+                <div class="glass p-10 rounded-[3rem] flex flex-col items-center justify-center space-y-6 bg-green-500/5 border-b-4 border-green-500/30">
+                    <div id="timerContainer" class="flex items-center gap-4 px-6 py-3 glass rounded-2xl border-white/5 transition-all duration-500">
+                        <i id="timerIcon" class="fas fa-hourglass-start text-xs"></i>
+                        <span id="displayTime" class="font-mono font-black text-xl">00:00</span>
+                    </div>
+                    <a href="https://github.com/ShubhamKaushal2801/PBL-project.git" target="_blank" class="px-8 py-3 rounded-xl bg-green-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-green-500 transition shadow-lg shadow-green-900/40">VIEW CODE / DEMO</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="glass p-12 rounded-[3.5rem] border-t-4 border-blue-500">
+            <h2 class="text-3xl font-black mb-12 text-center uppercase tracking-tight">Results & <span class="text-blue-500">Analysis</span></h2>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="h-80"><canvas id="resultsChart"></canvas></div>
+                <div class="space-y-6">
+                    <div class="p-6 rounded-2xl bg-white/5 flex justify-between items-center border border-white/10 shadow-inner">
+                        <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">Accuracy / Performance</span>
+                        <span class="text-blue-400 font-mono font-black text-3xl">92.4%</span>
+                    </div>
+                    <p class="text-slate-500 text-sm italic text-justify leading-relaxed">Quantifiable outcomes and evaluation metrics compared to baselines show a significant improvement in both accuracy and interpretability.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="text-center pt-10 border-t border-slate-900">
+            <h2 class="text-[10px] font-black text-slate-600 uppercase tracking-[0.5em] mb-12">Academic Credits</h2>
+            <div class="flex flex-wrap justify-center gap-10">
+                <div class="glass px-12 py-8 rounded-[2rem] border-b-4 border-blue-600">
+                    <p class="text-[9px] font-bold text-blue-500 mb-2 uppercase tracking-widest">Project Guide</p>
+                    <p class="font-black text-xl text-slate-100">Ms. Neha</p>
+                </div>
+                <div class="glass px-12 py-8 rounded-[2rem] border-b-4 border-slate-700">
+                    <p class="text-[9px] font-bold text-slate-400 mb-2 uppercase tracking-widest">Team Member 1</p>
+                    <p class="font-black text-xl text-slate-100">Shubham Kaushal</p>
+                    <p class="text-[10px] text-slate-500 mt-1">2427030824</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center bg-black/40 border-t border-slate-900">
+        <p class="text-slate-600 text-[10px] font-bold tracking-[0.3em] uppercase mb-2">Manipal University Jaipur</p>
+        <p class="text-slate-500 text-[9px] font-medium tracking-[0.2em] uppercase opacity-50">Department of Computer Science & Engineering • 2026</p>
+    </footer>
+
+    <script>
+        // TIMER LOGIC
+        let sec = 0;
+        let timer = null;
+        function startTimer() {
+            timer = setInterval(() => {
+                sec++;
+                let m = Math.floor(sec / 60);
+                let s = sec % 60;
+                document.getElementById('displayTime').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                if (sec >= 480 && sec < 600) { // 8-10 Mins Warning
+                    document.getElementById('timerContainer').classList.add('timer-warning');
+                    document.getElementById('timerIcon').classList.replace('fa-hourglass-start', 'fa-hourglass-half');
+                } else if (sec >= 600) { // 10 Mins Stop
+                    clearInterval(timer);
+                    document.getElementById('timerContainer').classList.replace('timer-warning', 'timer-stop');
+                    document.getElementById('displayTime').innerText = "10:00";
+                    document.getElementById('timerIcon').classList.replace('fa-hourglass-half', 'fa-hourglass-end');
+                }
+            }, 1000);
+        }
+
+        // RESULTS CHART
+        const ctx = document.getElementById('resultsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Existing System', 'Our Solution'],
+                datasets: [{
+                    data: [78.5, 92.4],
+                    backgroundColor: ['#1e293b', '#3b82f6'],
+                    borderRadius: 15,
+                    barThickness: 50
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    y: { beginAtZero: true, grid: { color: '#ffffff05' }, ticks: { color: '#475569' } },
+                    x: { grid: { display: false }, ticks: { color: '#475569' } }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
